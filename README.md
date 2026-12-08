@@ -4,7 +4,7 @@
 
 An all-in-one Discord bot for community servers: support tickets, verification, moderation, role menus, giveaways, suggestions, applications and a staff dashboard. Built with Discord.js v14 on Node 24.
 
-Every panel uses Discord's newest message layout, **Components V2**, with custom banner images. The only runtime dependency is `discord.js`. Storage, config loading and tests all use built-in Node features.
+Every panel uses Discord's newest message layout, **Components V2**, with custom banner images. The only runtime dependency is `discord.js`. Storage and config loading use built-in Node features.
 
 ## Screenshots
 
@@ -74,12 +74,11 @@ Most staff commands are hidden from members without the matching Discord permiss
 - **Discord.js v14**: slash commands, buttons, select menus, pop-up forms (modals) and Components V2 containers, sections, thumbnails, media galleries and file components.
 - **`node:sqlite`** for storage. One file in `data/`, created on first start, with no native build step.
 - **`node --env-file`** for config, so `dotenv` is not needed.
-- **`node:test`** for tests, which run against an in-memory database.
 - **Banners** are an HTML template rendered to PNG with headless Chrome (`npm run banners`).
 - **Safety**: input is checked at every boundary (durations, hex colors, https-only image links, user IDs). Transcripts are HTML-escaped. Role menus refuse roles with staff permissions. Messages only ping the people they are meant for.
 - **Reliability**: a single 30-second scheduler handles giveaways, reminders and inactive tickets from the database, so nothing is lost on restart. Every interaction error is caught, reported privately to the user and posted to the log channel.
 
-About 2,300 lines of source and 280 lines of tests.
+About 2,300 lines of source.
 
 ## Setup
 
@@ -114,7 +113,6 @@ Run only one copy per bot token. Two copies answer every interaction twice and s
 ## Development
 
 ```
-npm test          # run the tests
 npm run deploy    # register slash commands
 npm run banners   # re-render assets/banners/*.png after editing assets/banner.html
 ```
@@ -126,7 +124,6 @@ src/db.js           SQLite schema and settings helpers
 src/util.js         colors, durations, permissions, log channel
 src/ui.js           Components V2 card builder and small display helpers
 src/modules/*.js    one file per feature
-test/*.test.js      tests
 assets/             banner template, banners, bot avatar
 scripts/banners.js  banner renderer
 ```
