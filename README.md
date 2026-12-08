@@ -128,6 +128,12 @@ assets/             banner template, banners, bot avatar
 scripts/banners.js  banner renderer
 ```
 
+## Need a custom bot?
+
+Demobot is a sample of my work. I build Discord bots to order, from single features to full server systems like this one.
+
+Message me on Discord: **Herocalypsedev**
+
 ## License
 
 MIT. Made by [HerocalypseDev](https://github.com/HerocalypseDev).
